@@ -51,14 +51,13 @@ interface BaseTemplateForTheme : ThemeMarker, ScaffoldTheme {
                 }
             }
 
-            a(classes = "navbar-burger") {
-                role = "button"
+            button(type = ButtonType.button, classes = "navbar-burger") {
                 attributes["data-target"] = "main-menu"
+                attributes["aria-controls"] = "main-menu"
                 attributes["aria-label"] = "menu"
                 attributes["aria-expanded"] = "false"
-                span { attributes["aria-hidden"] = "true" }; +" "
-                span { attributes["aria-hidden"] = "true" }; +" "
-                span { attributes["aria-hidden"] = "true" }
+                // Bulma 1 overlays the middle two strokes when collapsed.
+                repeat(4) { span { attributes["aria-hidden"] = "true" } }
             }
         }
         tc.div("navbar-menu") {

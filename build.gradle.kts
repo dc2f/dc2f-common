@@ -31,9 +31,6 @@ repositories {
 
 }
 
-val jacksonVersion = "2.9.9"
-
-
 dependencies {
     // Align versions of all Kotlin components
     implementation(platform("org.jetbrains.kotlin:kotlin-bom"))
@@ -45,7 +42,7 @@ dependencies {
 
     implementation("io.github.microutils:kotlin-logging:1.4.9")
     implementation("com.github.ajalt:clikt:2.2.0")
-    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.9.9")
+    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.23.1")
 
     // 2.1.3's bundled dylib is x86_64 only, so `serve` died with an
     // UnsatisfiedLinkError on Apple Silicon. 2.1.12 ships a universal binary

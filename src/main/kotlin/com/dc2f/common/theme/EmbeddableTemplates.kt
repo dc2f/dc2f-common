@@ -37,7 +37,7 @@ private fun HTMLTag.renderFigureImage(
 fun HTMLTag.renderImg(context: RenderContext<*>, image: ImageAsset, resize: ResizeConfig?, alt: String? = null, block: IMG.() -> Unit = {}) {
 //    resize?.let {
     if (image.imageInfo.isSvg && resize == null && this is FlowOrInteractiveOrPhrasingContent ) {
-        img {
+        img(alt = alt) {
             block()
             src = image.href(context)
         }
